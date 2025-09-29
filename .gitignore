@@ -1,0 +1,31 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules/
+jan/
+
+# next.js build output
+/.next/
+/out/
+/build
+
+# firebase, python, and secrets
+__pycache__/
+.env
+.env*
+*.pyc
+fire-base.json
+secretKey.json
+
+# debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# vercel
+.vercel/
+
+# typescript (optional, if you use ts)
+*.tsbuildinfo
+next-env.d.ts

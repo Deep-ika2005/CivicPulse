@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Complaint</title>
+
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+</head>
+<body class="bg-gray-100">
+
+  <!-- Header -->
+  <header class="bg-blue-600 p-4 text-white text-center">
+    <h1 class="text-2xl font-bold">Track Your Complaint</h1>
+  </header>
+
+  <!-- Main -->
+  <main class="p-6">
+
+    <!-- Complaint Status Section -->
+    <section id="complaint-status" class="bg-white p-6 rounded-lg shadow-md mb-6 hidden">
+      <h2 class="text-xl font-bold mb-4">Complaint Status</h2>
+      <p><strong>Title:</strong> <span id="complaint-title"></span></p>
+      <p><strong>Status:</strong> <span id="complaint-status-text"></span></p>
+      <p><strong>Description:</strong> <span id="complaint-description"></span></p>
+    </section>
+
+    <!-- Progress Bar -->
+    <section id="progress-bar-section" class="bg-white p-6 rounded-lg shadow-md mb-6 hidden">
+      <h2 class="text-xl font-bold mb-4">Progress</h2>
+      <div class="progress bg-gray-200 rounded-full h-4">
+        <div id="progress-bar" class="bg-green-500 h-4 rounded-full" style="width: 0%"></div>
+      </div>
+      <span id="progress-text" class="block mt-2 font-bold">0%</span>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline-section" class="bg-white p-6 rounded-lg shadow-md mb-6 hidden">
+      <h2 class="text-xl font-bold mb-4">Timeline</h2>
+      <ul id="timeline" class="list-disc pl-5">
+        <!-- Timeline events will appear here -->
+      </ul>
+    </section>
+
+    <!-- Complaint ID Form -->
+    <section class="bg-white p-6 rounded-lg shadow-md">
+      <h2 class="text-xl font-bold mb-4">Enter Complaint ID</h2>
+      <form id="track-form" class="space-y-4">
+        <input type="text" id="complaint-id" placeholder="Enter Complaint ID" required
+          class="w-full p-2 border border-gray-300 rounded-md">
+        <button type="submit"
+          class="w-full bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700 transition">Track</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Local JS for dummy data -->
+  <script>
+    // Dummy complaint data
+    const dummyComplaints = {
+      "C001": {
+        title: "Street Light Not Working",
+        status: "Pending",
+        description: "The street light on 5th avenue is not working for 3 days.",
+        timeline: [
+          { timestamp: "2025-09-25", description: "Complaint submitted" }
+        ]
+      },
+      "C002": {
+        title: "Water Leakage",
+        status: "In Progress",
+        description: "Water leakage near building B, needs repair.",
+        timeline: [
+          { timestamp: "2025-09-20", description: "Complaint submitted" },
+          { timestamp: "2025-09-21", description: "Technician assigned" }
+        ]
+      },
+      "C003": {
+        title: "Garbage Not Collected",
+        status: "Resolved",
+        description: "Garbage collection missed on 28th street.",
+        timeline: [
+          { timestamp: "2025-09-18", description: "Complaint submitted" },
+          { timestamp: "2025-09-19", description: "Garbage collected" },
+          { timestamp: "2025-09-20", description: "Issue resolved" }
+        ]
+      }
+    };
+
+    // Handle form submission
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("track-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("complaint-id").value.trim();
+        const complaint = dummyComplaints[id];
+
+        if (complaint) {
+          document.getElementById("complaint-status").classList.remove("hidden");
+          document.getElementById("progress-bar-section").classList.remove("hidden");
+          document.getElementById("timeline-section").classList.remove("hidden");
+
+          document.getElementById("complaint-title").innerText = complaint.title;
+          document.getElementById("complaint-status-text").innerText = complaint.status;
+          document.getElementById("complaint-description").innerText = complaint.description;
+
+          let progress = 0;
+          switch(complaint.status) {
+            case "Pending": progress = 25; break;
+            case "In Progress": progress = 50; break;
+            case "Resolved": progress = 100; break;
+          }
+          document.getElementById("progress-bar").style.width = progress + "%";
+          document.getElementById("progress-text").innerText = progress + "%";
+
+          const timeline = document.getElementById("timeline");
+          timeline.innerHTML = "";
+          complaint.timeline.forEach(event => {
+            const li = document.createElement("li");
+            li.innerText = `${event.timestamp}: ${event.description}`;
+            timeline.appendChild(li);
+          });
+
+        } else {
+          alert("Complaint ID not found in dummy data.");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
